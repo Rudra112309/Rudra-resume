@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rudra Khunt — Electronics &amp; Communication Engineering Portfolio</title>
+
+  <!-- Custom Inline SVG Monochrome PCB/Chip Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060606'/%3E%3Crect x='18' y='18' width='28' height='28' rx='3' fill='none' stroke='%23f5f5f5' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='2.5' fill='%23f5f5f5'/%3E%3Cpath d='M24 10v8M32 10v8M40 10v8M24 46v8M32 46v8M40 46v8M10 24h8M10 32h8M10 40h8M46 24h8M46 32h8M46 40h8' stroke='%23f5f5f5' stroke-width='3' stroke-linecap='square'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23f5f5f5' font-family='monospace' font-size='10' font-weight='bold'%3ERK%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Meta Description & Open Graph / Twitter Card Tags for Vercel Link Previews -->
+  <meta
+    name="description"
+    content="Interactive monochrome PCB resume and engineering portfolio of Rudra Khunt — Electronics & Communication Engineering Student (Sem 1 Diploma), Government Polytechnic Ahmedabad (GTU)."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rudra Khunt — Electronics & Communication Engineering Portfolio" />
+  <meta
+    property="og:description"
+    content="Diploma in E.C. Engineering Student · Robotics & Embedded Systems Builder · Interactive PCB schematic resume with live oscilloscope and animated modules."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Rudra Khunt — Electronics & Communication Engineering Portfolio" />
+  <meta
+    name="twitter:description"
+    content="Interactive monochrome PCB resume and engineering portfolio of Rudra Khunt (Government Polytechnic Ahmedabad · GTU)."
+  />
+
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono (with crisp system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — DARK MATTE SOLDER MASK (#060606) / DRAFTING PAPER (#f7f7f7)
+       ===================================================================== */
+    :root {
+      --bg: #060606;
+      --card-bg: rgba(10, 10, 10, 0.78);
+      --card-bg-solid: #0d0d0d;
+      --surface-2: rgba(20, 20, 20, 0.84);
+      --ink: #f5f5f5;
+      --ink-muted: #9e9e9e;
+      --ink-faint: #666666;
+      --copper: #e5e5e5;
+      --copper-dim: rgba(255, 255, 255, 0.24);
+      --border: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.45);
+      --inv-bg: #f5f5f5;
+      --inv-ink: #060606;
+      --glow: rgba(255, 255, 255, 0.35);
+      --backdrop: rgba(4, 4, 4, 0.84);
+
+      --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --nav-h: 58px;
+      --max-w: 1180px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f7f7;
+      --card-bg: rgba(248, 248, 248, 0.84);
+      --card-bg-solid: #ffffff;
+      --surface-2: rgba(235, 235, 235, 0.88);
+      --ink: #0a0a0a;
+      --ink-muted: #4a4a4a;
+      --ink-faint: #7a7a7a;
+      --copper: #0a0a0a;
+      --copper-dim: rgba(10, 10, 10, 0.22);
+      --border: rgba(10, 10, 10, 0.16);
+      --border-strong: rgba(10, 10, 10, 0.5);
+      --inv-bg: #0a0a0a;
+      --inv-ink: #f7f7f7;
+      --glow: rgba(10, 10, 10, 0.18);
+      --backdrop: rgba(247, 247, 247, 0.86);
+    }
+
+    /* =====================================================================
+       2. BASE & RESET
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 260ms ease, color 260ms ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+    input, textarea { font-family: var(--font-mono); color: var(--ink); }
+
+    :focus-visible {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* =====================================================================
+       3. FULL-VIEWPORT PCB MOTHERBOARD CANVAS & LIVE COORDS
+       ===================================================================== */
+    #pcb-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .pcb-coords {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 40;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .pcb-coords { display: none; }
+    }
+
+    /* Scroll progress trace bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--ink);
+      box-shadow: 0 0 10px var(--glow);
+      z-index: 70;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       4. STICKY NAVBAR
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .pwr-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink);
+      box-shadow: 0 0 8px var(--ink);
+      animation: ledPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (min-width: 980px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      position: relative;
+      transition: color 150ms ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms var(--ease-out);
+    }
+    .nav-link.active::after { transform: scaleX(1); }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .ctrl-btn:hover {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      border-color: var(--inv-bg);
+    }
+    .ctrl-btn .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    body.fx-live .ctrl-btn.fx-btn .dot { animation: ledPulse 1.1s infinite; }
+    body.fx-paused .ctrl-btn.fx-btn .dot { opacity: 0.3; }
+
+    .hide-xs { display: none; }
+    @media (min-width: 600px) { .hide-xs { display: inline-flex; } }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 30px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+    @media (min-width: 980px) { .mobile-menu-btn { display: none; } }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 49;
+      background: var(--card-bg-solid);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 14px 20px;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a, .mobile-drawer button {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    /* =====================================================================
+       5. LAYOUT, SCROLL-LINKED PCB SPINE & COMMON ELEMENTS
+       ===================================================================== */
+    main, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Left-margin vertical PCB bus spine (desktop) */
+    .pcb-spine {
+      display: none;
+      position: fixed;
+      top: 90px;
+      bottom: 50px;
+      left: max(12px, calc((100vw - var(--max-w)) / 2 - 28px));
+      width: 2px;
+      background: var(--border);
+      z-index: 12;
+      pointer-events: none;
+    }
+    @media (min-width: 1260px) {
+      .pcb-spine { display: block; }
+    }
+
+    .pcb-spine-fill {
+      width: 100%;
+      height: 0%;
+      background: var(--ink);
+      box-shadow: 0 0 8px var(--glow);
+      transition: height 80ms linear;
+    }
+
+    .spine-via {
+      position: absolute;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .spine-via::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink-faint);
+      transition: background 200ms ease;
+    }
+    .spine-via.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 10px var(--glow);
+    }
+    .spine-via.active::after { background: var(--ink); }
+
+    /* Shared Buttons & Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      background: var(--card-bg);
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+    }
+    .btn-primary:hover {
+      background: var(--card-bg-solid);
+      color: var(--ink);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.66rem; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    /* Section Headers with animated horizontal etch trace */
+    .section {
+      padding: 64px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .etch-divider {
+      position: relative;
+      height: 10px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+    }
+    .etch-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+    .etch-line::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 30%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--ink), transparent);
+      animation: traceSweep 3.2s linear infinite;
+    }
+    @keyframes traceSweep {
+      to { left: 100%; }
+    }
+    .etch-pad {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Glass PCB Surface Panel */
+    .pcb-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* =====================================================================
+       6. HERO SECTION + INTERACTIVE ATmega328P CORE PCB
+       ===================================================================== */
+    .hero {
+      padding: 44px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-name {
+      font-size: clamp(2.6rem, 6.4vw, 4.7rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    .hero-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(0.8rem, 1.3vw, 0.92rem);
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      margin-bottom: 20px;
+    }
+    .h-stat {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .h-stat-k {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+    .h-stat-v {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Interactive Hero ATmega328P Core PCB Module */
+    .core-pcb-frame {
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 14px;
+    }
+
+    .core-pcb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .core-pcb-title {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .layer-tabs {
+      display: flex;
+      gap: 3px;
+    }
+    .layer-tab {
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: var(--bg);
+      transition: all 150ms ease;
+    }
+    .layer-tab:hover { border-color: var(--ink); color: var(--ink); }
+    .layer-tab.active {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      border-color: var(--inv-bg);
+    }
+
+    #heroPcbSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Layer visibility toggles */
+    #heroPcbSvg.layer-fcu .layer-bcu,
+    #heroPcbSvg.layer-fcu .layer-silk-only { opacity: 0.12; }
+    #heroPcbSvg.layer-bcu .layer-fcu,
+    #heroPcbSvg.layer-bcu .layer-silk-only { opacity: 0.12; }
+    #heroPcbSvg.layer-silk .layer-fcu,
+    #heroPcbSvg.layer-silk .layer-bcu { opacity: 0.1; }
+
+    #heroPcbSvg .trace-pulse {
+      stroke-dasharray: 12 42;
+      animation: dashFlow 1.8s linear infinite;
+    }
+    #heroPcbSvg .trace-pulse.fast { animation-duration: 1.05s; }
+    #heroPcbSvg .trace-pulse.slow { animation-duration: 2.5s; }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -54; }
+    }
+
+    #heroPcbSvg .led-tx { animation: ledBlink 0.55s steps(2, end) infinite; }
+    #heroPcbSvg .led-rx { animation: ledBlink 0.85s steps(2, end) infinite 0.25s; }
+    #heroPcbSvg .led-l13 { animation: ledPulse 1.2s ease-in-out infinite; }
+    #heroPcbSvg .led-pwr { animation: ledPulse 2.4s ease-in-out infinite; }
+    @keyframes ledBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    #heroPcbSvg .bus-group { transition: opacity 180ms ease; }
+    #heroPcbSvg .bus-group.dimmed { opacity: 0.22; }
+    #heroPcbSvg .bus-group.lit path { stroke-width: 2.6; }
+
+    .pin-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .pin-btn {
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: var(--bg);
+      transition: all 140ms ease;
+    }
+    .pin-btn:hover, .pin-btn.active {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      border-color: var(--inv-bg);
+    }
+
+    .pin-readout {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       7. LIVE DUAL-CHANNEL OSCILLOSCOPE STRIP
+       ===================================================================== */
+    .scope-strip {
+      margin-top: 22px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .scope-strip {
+        grid-template-columns: 220px 1fr 165px;
+      }
+    }
+
+    .scope-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .scope-tab {
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+    .scope-tab.active, .scope-tab:hover {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      border-color: var(--inv-bg);
+    }
+
+    .scope-canvas-wrap {
+      height: 64px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      position: relative;
+    }
+    #osc-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scope-metrics {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      text-align: left;
+    }
+    @media (min-width: 820px) {
+      .scope-metrics { text-align: right; }
+    }
+
+    /* =====================================================================
+       8. PROFILE
+       ===================================================================== */
+    .profile-card {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 820px) {
+      .profile-card {
+        grid-template-columns: 1.65fr 1fr;
+        gap: 36px;
+        align-items: center;
+      }
+    }
+    .profile-text {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.72;
+    }
+    .profile-kv {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 2;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 18px;
+    }
+    .profile-kv span { color: var(--ink); }
+
+    /* =====================================================================
+       9. PCB-FOOTPRINT PROJECT CARDS & ANIMATED MINI-SCHEMATICS
+       ===================================================================== */
+    .filter-bar {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      margin-bottom: 24px;
+    }
+    .filter-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      background: var(--inv-bg);
+      transition: transform 260ms var(--ease-out), width 260ms var(--ease-out);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .filter-btn {
+      position: relative;
+      z-index: 1;
+      padding: 6px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: color 160ms ease;
+    }
+    .filter-btn.active { color: var(--inv-ink); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      perspective: 1100px;
+    }
+    @media (min-width: 760px) {
+      .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mod-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 20px 22px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 200ms var(--ease-out), border-color 180ms ease;
+    }
+    .mod-card:hover { border-color: var(--border-strong); }
+    .mod-card.is-hidden { display: none; }
+
+    /* Copper edge finger pads along left edge */
+    .mod-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22px;
+      bottom: 22px;
+      width: 4px;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--ink) 0px,
+        var(--ink) 7px,
+        transparent 7px,
+        transparent 13px
+      );
+      opacity: 0.35;
+    }
+
+    /* Animated border-scan copper pulse on hover */
+    .mod-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 55%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--ink), transparent);
+      pointer-events: none;
+    }
+    .mod-card:hover::after {
+      animation: cardBorderScan 1.15s var(--ease-out) infinite;
+    }
+    @keyframes cardBorderScan {
+      0% { left: -55%; }
+      100% { left: 105%; }
+    }
+
+    .mod-screw {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      opacity: 0.65;
+    }
+    .mod-screw.tr { top: 8px; right: 8px; }
+    .mod-screw.br { bottom: 8px; right: 8px; }
+
+    .mod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-right: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .mod-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 6px 0 6px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .mod-summary {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .mini-schem {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 8px 10px;
+    }
+    .mini-schem svg {
+      width: 100%;
+      height: 52px;
+      display: block;
+      stroke: var(--ink);
+      fill: none;
+    }
+    .mini-schem text {
+      fill: var(--ink);
+      stroke: none;
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+    }
+
+    .mod-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-right: 14px;
+    }
+
+    /* Animated SVG mini-schematic keyframes */
+    .anim-dash { stroke-dasharray: 5 6; animation: dashMove 1s linear infinite; }
+    .anim-dash-slow { stroke-dasharray: 8 8; animation: dashMove 1.8s linear infinite; }
+    @keyframes dashMove { to { stroke-dashoffset: -16; } }
+    .anim-charge { transform-origin: bottom; animation: chargeUp 2.2s ease-in-out infinite; }
+    @keyframes chargeUp { 0%, 100% { transform: scaleY(0.2); } 60% { transform: scaleY(1); } }
+    .anim-sonar { animation: sonarPing 1.6s ease-out infinite; }
+    .anim-sonar.d2 { animation-delay: 0.55s; }
+    @keyframes sonarPing { 0% { transform: translateX(0); opacity: 0.95; } 100% { transform: translateX(22px); opacity: 0; } }
+    .anim-scan { animation: scanSweep 2.4s linear infinite; }
+    @keyframes scanSweep { 0% { transform: translateX(0); } 100% { transform: translateX(220px); } }
+    .anim-playhead { animation: playSweep 3.2s linear infinite; }
+    @keyframes playSweep { 0% { transform: translateX(0); } 100% { transform: translateX(240px); } }
+    .anim-toggle { animation: ledBlink 1.4s steps(2, end) infinite; }
+    .anim-toggle.d2 { animation-delay: 0.7s; }
+
+    /* =====================================================================
+       10. SKILLS — PCB DIP-SWITCH & SEGMENTED LED DIAGNOSTIC BARS
+       ===================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 900px) {
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .skill-rack {
+      padding: 20px;
+    }
+    .rack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rack-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .skill-row {
+      margin-bottom: 12px;
+    }
+    .skill-row:last-child { margin-bottom: 0; }
+
+    .skill-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .skill-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .skill-tier {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .led-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .solder-end {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .led-bar {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+      height: 7px;
+    }
+    .led-seg {
+      background: var(--border);
+      transition: background 180ms ease, box-shadow 180ms ease;
+    }
+    .led-seg.on {
+      background: var(--ink);
+      box-shadow: 0 0 5px var(--glow);
+    }
+
+    /* =====================================================================
+       11. TIMELINE — PULSING THROUGH-HOLE VIA BUS
+       ===================================================================== */
+    .timeline-bus {
+      position: relative;
+      padding-left: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .timeline-bus::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+    .tl-item {
+      position: relative;
+      padding: 18px 20px;
+    }
+    .tl-via {
+      position: absolute;
+      left: -30px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+    }
+    .tl-via.pulse {
+      background: var(--ink);
+      box-shadow: 0 0 10px var(--glow);
+      animation: ledPulse 1.8s infinite;
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .tl-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .tl-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* =====================================================================
+       12. CONTACT CONSOLE & FOOTER
+       ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 820px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-card { padding: 24px; }
+
+    .c-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .c-row:first-child { padding-top: 0; }
+    .c-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .c-k {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+    }
+    .c-v {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .form-field {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    .form-field:focus { border-color: var(--ink); outline: none; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      padding: 20px 0;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       13. MODAL DRAWER & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--backdrop);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card-bg-solid);
+      border: 1px solid var(--ink);
+      padding: 24px;
+      animation: modalIn 260ms var(--ease-out);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--inv-bg); color: var(--inv-ink); }
+
+    .modal-svg-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .modal-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      stroke: var(--ink);
+      fill: none;
+    }
+    .modal-svg-box text {
+      fill: var(--ink);
+      stroke: none;
+      font-family: var(--font-mono);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 200;
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 9px 14px;
+      border: 1px solid var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Global FX Paused */
+    body.fx-paused *,
+    body.fx-paused *::before,
+    body.fx-paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    /* =====================================================================
+       14. CLEAN A4 PRINT / PDF RESUME
+       ===================================================================== */
+    @media print {
+      @page { size: A4; margin: 12mm 14mm; }
+      *, *::before, *::after {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        transition: none !important;
+        backdrop-filter: none !important;
+      }
+      #pcb-bg,
+      .pcb-coords,
+      .scroll-progress,
+      .navbar,
+      .mobile-drawer,
+      .pcb-spine,
+      .core-pcb-frame,
+      .scope-strip,
+      .hero-actions,
+      .filter-bar,
+      .mini-schem,
+      .mod-footer,
+      .mod-screw,
+      .print-hide,
+      .modal-backdrop,
+      .toast,
+      .btn,
+      .ctrl-btn {
+        display: none !important;
+      }
+      .container { max-width: 100%; padding: 0; }
+      .hero { padding: 0 0 12px !important; border-bottom: 1.5px solid #000; }
+      .hero-grid { grid-template-columns: 1fr !important; }
+      .hero-name { font-size: 2.2rem !important; }
+      .section { padding: 14px 0 !important; }
+      .etch-divider { margin-bottom: 10px !important; }
+      .etch-line::after { display: none !important; }
+      .projects-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .mod-card { display: flex !important; padding: 10px !important; break-inside: avoid; }
+      .mod-card::before, .mod-card::after { display: none !important; }
+      .skills-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      .skill-rack { padding: 10px !important; break-inside: avoid; }
+      .timeline-bus { padding-left: 16px !important; gap: 8px !important; }
+      .tl-item { padding: 8px 12px !important; break-inside: avoid; }
+      .contact-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body class="fx-live">
+  <!-- Full-Viewport Animated PCB Motherboard Canvas -->
+  <canvas id="pcb-bg" aria-hidden="true"></canvas>
+  <div id="pcbCoords" class="pcb-coords" aria-hidden="true">X: 000.0 mm &nbsp; Y: 000.0 mm</div>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Left-Margin Scroll-Linked PCB Spine Trace -->
+  <div class="pcb-spine" aria-hidden="true">
+    <div id="spineFill" class="pcb-spine-fill"></div>
+    <div class="spine-via" data-via="profile" style="top: 14%;"></div>
+    <div class="spine-via" data-via="projects" style="top: 38%;"></div>
+    <div class="spine-via" data-via="skills" style="top: 62%;"></div>
+    <div class="spine-via" data-via="timeline" style="top: 80%;"></div>
+    <div class="spine-via" data-via="contact" style="top: 96%;"></div>
+  </div>
+
+  <!-- ===================================================================
+       STICKY NAVBAR
+       =================================================================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="pwr-dot" aria-hidden="true"></span>
+        <span>[ RK-EC // PCB v3.0 ]</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#profile" class="nav-link active" data-sec="profile">01_PROFILE</a>
+        <a href="#projects" class="nav-link" data-sec="projects">02_PROJECTS</a>
+        <a href="#skills" class="nav-link" data-sec="skills">03_SKILLS</a>
+        <a href="#timeline" class="nav-link" data-sec="timeline">04_TIMELINE</a>
+        <a href="#contact" class="nav-link" data-sec="contact">05_CONTACT</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="rerouteBtn" type="button" class="ctrl-btn hide-xs" title="Re-run PCB Autorouter">RE-ROUTE</button>
+        <button id="fxToggle" type="button" class="ctrl-btn fx-btn">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="fxLabel">FX: LIVE</span>
+        </button>
+        <button id="themeToggle" type="button" class="ctrl-btn">INVERT</button>
+        <button type="button" class="ctrl-btn hide-xs" onclick="window.print()">PRINT A4</button>
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer">
+    <a href="#profile">01_PROFILE</a>
+    <a href="#projects">02_PROJECTS</a>
+    <a href="#skills">03_SKILLS</a>
+    <a href="#timeline">04_TIMELINE</a>
+    <a href="#contact">05_CONTACT</a>
+    <button type="button" id="mobileRerouteBtn">↻ RE-ROUTE PCB</button>
+    <button type="button" onclick="window.print()">⎙ PRINT A4 RESUME</button>
+  </div>
+
+  <main id="top">
+    <!-- =================================================================
+         HERO SECTION + INTERACTIVE ATmega328P CORE PCB
+         ================================================================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="hero-badges">
+              <span class="chip-badge"><span class="pwr-dot" aria-hidden="true"></span> DIPLOMA IN E.C. · GTU</span>
+              <span class="chip-badge">GANDHINAGAR, IN</span>
+            </div>
+
+            <h1 id="heroName" class="hero-name" data-text="RUDRA KHUNT">RUDRA KHUNT</h1>
+
+            <p class="hero-sub">
+              Electronics &amp; Communication Engineering Student · Robotics &amp; Embedded Systems Builder
+            </p>
+
+            <div class="hero-stats">
+              <div class="h-stat">
+                <div class="h-stat-k">STATUS</div>
+                <div class="h-stat-v">SEM 1 // GTU</div>
+              </div>
+              <div class="h-stat">
+                <div class="h-stat-k">PORTFOLIO</div>
+                <div class="h-stat-v">5 MODULES</div>
+              </div>
+              <div class="h-stat">
+                <div class="h-stat-k">EVENT PASS</div>
+                <div class="h-stat-v">E-SUMMIT '26</div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="heroVcardBtn">Download vCard</button>
+              <button type="button" class="btn" data-copy="rudrakhunt23@gmail.com">Copy Email</button>
+              <button type="button" class="btn" onclick="window.print()">Print A4 Resume</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive ATmega328P / Arduino Nano Core PCB -->
+          <div class="core-pcb-frame" aria-label="Interactive ATmega328P Core PCB Schematic">
+            <div class="core-pcb-bar">
+              <span class="core-pcb-title">
+                <span class="pwr-dot" aria-hidden="true"></span>
+                PCB // U1 ATMEGA328P-AU
+              </span>
+              <div class="layer-tabs" role="tablist" aria-label="PCB Layers">
+                <button type="button" class="layer-tab active" data-layer="all">ALL</button>
+                <button type="button" class="layer-tab" data-layer="fcu">F.Cu</button>
+                <button type="button" class="layer-tab" data-layer="bcu">B.Cu</button>
+                <button type="button" class="layer-tab" data-layer="silk">SILK</button>
+              </div>
+            </div>
+
+            <svg id="heroPcbSvg" viewBox="0 0 460 280" role="img" aria-label="Animated ATmega328P PCB diagram">
+              <!-- Board Border & Silkscreen Ticks -->
+              <rect x="8" y="8" width="444" height="264" stroke="var(--border-strong)" stroke-width="1.2" fill="none" />
+              <g class="layer-silk-only" stroke="var(--ink-faint)" stroke-width="0.8">
+                <line x1="40" y1="8" x2="40" y2="14" /><line x1="120" y1="8" x2="120" y2="14" />
+                <line x1="200" y1="8" x2="200" y2="14" /><line x1="280" y1="8" x2="280" y2="14" />
+                <line x1="360" y1="8" x2="360" y2="14" />
+                <text x="18" y="264" fill="var(--ink-faint)" stroke="none" font-family="JetBrains Mono, monospace" font-size="7">0mm</text>
+                <text x="415" y="264" fill="var(--ink-faint)" stroke="none" font-family="JetBrains Mono, monospace" font-size="7">100mm</text>
+              </g>
+
+              <!-- 4 Corner M3 Mounting Holes -->
+              <g stroke="var(--ink)" fill="none" stroke-width="1.2">
+                <circle cx="24" cy="24" r="6" /><circle cx="24" cy="24" r="2.8" />
+                <circle cx="436" cy="24" r="6" /><circle cx="436" cy="24" r="2.8" />
+                <circle cx="24" cy="256" r="6" /><circle cx="24" cy="256" r="2.8" />
+                <circle cx="436" cy="256" r="6" /><circle cx="436" cy="256" r="2.8" />
+              </g>
+
+              <!-- Bottom Copper (B.Cu) Dashed Traces -->
+              <g class="layer-bcu bus-group" data-bus="US_PING" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 4" fill="none" opacity="0.55">
+                <path d="M180 120 L130 120 L108 98 L46 98" />
+                <path d="M180 132 L120 132 L96 108 L46 108" />
+                <path class="trace-pulse slow" d="M180 120 L130 120 L108 98 L46 98" stroke-width="2" />
+              </g>
+
+              <g class="layer-bcu bus-group" data-bus="I2C" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 4" fill="none" opacity="0.6">
+                <path d="M280 156 L326 156 L348 178 L414 178" />
+                <path d="M280 168 L318 168 L340 190 L414 190" />
+                <path class="trace-pulse" d="M280 156 L326 156 L348 178 L414 178" stroke-width="2" />
+              </g>
+
+              <!-- Top Copper (F.Cu) Solid 45° Routed Traces -->
+              <g class="layer-fcu bus-group" data-bus="PWM" stroke="var(--ink)" stroke-width="1.4" fill="none">
+                <path d="M280 104 L340 104 L366 78 L414 78" />
+                <path d="M280 116 L346 116 L372 90 L414 90" />
+                <path d="M280 128 L352 128 L378 102 L414 102" />
+                <path d="M280 140 L358 140 L384 114 L414 114" />
+                <path class="trace-pulse fast" d="M280 104 L340 104 L366 78 L414 78" stroke-width="2.4" />
+                <path class="trace-pulse" d="M280 128 L352 128 L378 102 L414 102" stroke-width="2.4" />
+              </g>
+
+              <g class="layer-fcu bus-group" data-bus="ADC" stroke="var(--ink)" stroke-width="1.4" fill="none">
+                <path d="M180 152 L126 152 L100 178 L46 178" />
+                <path d="M180 164 L118 164 L92 190 L46 190" />
+                <path class="trace-pulse slow" d="M180 152 L126 152 L100 178 L46 178" stroke-width="2.4" />
+              </g>
+
+              <g class="layer-fcu bus-group" data-bus="PWR" stroke="var(--ink)" stroke-width="1.8" fill="none">
+                <path d="M230 90 L230 48 L360 48" />
+                <path d="M230 190 L230 232 L100 232" />
+                <path class="trace-pulse" d="M230 90 L230 48 L360 48" stroke-width="2.6" />
+              </g>
+
+              <!-- Header Solder Pads (Left & Right) -->
+              <g stroke="var(--ink)" fill="var(--bg)" stroke-width="1.3">
+                <circle cx="46" cy="98" r="3.5" /><circle cx="46" cy="108" r="3.5" />
+                <circle cx="46" cy="178" r="3.5" /><circle cx="46" cy="190" r="3.5" />
+                <circle cx="414" cy="78" r="3.5" /><circle cx="414" cy="90" r="3.5" />
+                <circle cx="414" cy="102" r="3.5" /><circle cx="414" cy="114" r="3.5" />
+                <circle cx="414" cy="178" r="3.5" /><circle cx="414" cy="190" r="3.5" />
+              </g>
+
+              <!-- Header Silkscreen Labels -->
+              <g class="layer-silk-only" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="7.2">
+                <text x="55" y="100">D2 TRIG</text>
+                <text x="55" y="111">D3 ECHO</text>
+                <text x="55" y="181">A0 PIEZO</text>
+                <text x="55" y="193">A1 REF</text>
+                <text x="380" y="81">D9 PWM1</text>
+                <text x="380" y="93">D10 PWM2</text>
+                <text x="380" y="105">D11 PWM3</text>
+                <text x="380" y="117">D12 PWM4</text>
+                <text x="384" y="181">A4 SDA</text>
+                <text x="384" y="193">A5 SCL</text>
+                <text x="366" y="51">VCC 5V</text>
+                <text x="72" y="235">GND</text>
+              </g>
+
+              <!-- Central ATmega328P-AU Chip Footprint -->
+              <g class="layer-silk-only">
+                <rect x="180" y="90" width="100" height="100" fill="var(--card-bg-solid)" stroke="var(--ink)" stroke-width="1.6" />
+                <circle cx="192" cy="102" r="3" fill="var(--ink)" />
+                <text x="230" y="135" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" text-anchor="middle">U1</text>
+                <text x="230" y="148" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="7.2" text-anchor="middle">ATMEGA328P</text>
+                <text x="230" y="160" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="6.4" text-anchor="middle">16MHz // 5V</text>
+              </g>
+
+              <!-- Chip Pin Rows (4 sides x 8 pins) -->
+              <g fill="var(--ink)">
+                <rect x="172" y="102" width="8" height="3" /><rect x="172" y="113" width="8" height="3" />
+                <rect x="172" y="124" width="8" height="3" /><rect x="172" y="135" width="8" height="3" />
+                <rect x="172" y="146" width="8" height="3" /><rect x="172" y="157" width="8" height="3" />
+                <rect x="172" y="168" width="8" height="3" /><rect x="172" y="179" width="8" height="3" />
+
+                <rect x="280" y="102" width="8" height="3" /><rect x="280" y="113" width="8" height="3" />
+                <rect x="280" y="124" width="8" height="3" /><rect x="280" y="135" width="8" height="3" />
+                <rect x="280" y="146" width="8" height="3" /><rect x="280" y="157" width="8" height="3" />
+                <rect x="280" y="168" width="8" height="3" /><rect x="280" y="179" width="8" height="3" />
+
+                <rect x="192" y="82" width="3" height="8" /><rect x="203" y="82" width="3" height="8" />
+                <rect x="214" y="82" width="3" height="8" /><rect x="225" y="82" width="3" height="8" />
+                <rect x="236" y="82" width="3" height="8" /><rect x="247" y="82" width="3" height="8" />
+                <rect x="258" y="82" width="3" height="8" /><rect x="269" y="82" width="3" height="8" />
+
+                <rect x="192" y="190" width="3" height="8" /><rect x="203" y="190" width="3" height="8" />
+                <rect x="214" y="190" width="3" height="8" /><rect x="225" y="190" width="3" height="8" />
+                <rect x="236" y="190" width="3" height="8" /><rect x="247" y="190" width="3" height="8" />
+                <rect x="258" y="190" width="3" height="8" /><rect x="269" y="190" width="3" height="8" />
+              </g>
+
+              <!-- Blinking SMD Status LEDs -->
+              <g font-family="JetBrains Mono, monospace" font-size="6.2" fill="var(--ink-muted)">
+                <rect class="led-pwr" x="92" y="38" width="8" height="5" fill="var(--ink)" />
+                <text x="104" y="43">PWR</text>
+                <rect class="led-tx" x="132" y="38" width="8" height="5" fill="var(--ink)" />
+                <text x="144" y="43">TX</text>
+                <rect class="led-rx" x="166" y="38" width="8" height="5" fill="var(--ink)" />
+                <text x="178" y="43">RX</text>
+                <rect class="led-l13" x="200" y="38" width="8" height="5" fill="var(--ink)" />
+                <text x="212" y="43">L13</text>
+              </g>
+
+              <!-- 16MHz XTAL Clock Symbol -->
+              <g class="layer-silk-only">
+                <rect x="304" y="216" width="44" height="20" stroke="var(--ink)" fill="none" stroke-width="1" />
+                <polyline points="310,229 314,229 314,222 320,222 320,229 326,229 326,222 332,222 332,229 338,229" stroke="var(--ink)" fill="none" stroke-width="1" />
+                <text x="355" y="229" fill="var(--ink-muted)" font-family="JetBrains Mono, monospace" font-size="6.5">XTAL 16MHz</text>
+              </g>
+            </svg>
+
+            <!-- Interactive Pin Bus Selector -->
+            <div class="pin-buttons" role="group" aria-label="Highlight PCB Pin Bus">
+              <button type="button" class="pin-btn" data-bus="PWM">PWM</button>
+              <button type="button" class="pin-btn" data-bus="I2C">I2C</button>
+              <button type="button" class="pin-btn" data-bus="ADC">ADC</button>
+              <button type="button" class="pin-btn" data-bus="US_PING">US_PING</button>
+              <button type="button" class="pin-btn" data-bus="PWR">PWR</button>
+              <button type="button" class="pin-btn active" data-bus="ALL">ALL</button>
+            </div>
+            <div id="pinReadout" class="pin-readout">
+              &gt; BUS ACTIVE: ALL RAILS [ATMEGA328P-AU // CLICK A PIN GROUP]
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Dual-Channel Oscilloscope Strip -->
+        <div class="scope-strip" aria-label="Live Dual-Channel Oscilloscope">
+          <div>
+            <div class="mono" style="font-size: 0.62rem; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 6px;">
+              CH1/CH2 OSCILLOSCOPE
+            </div>
+            <div class="scope-tabs">
+              <button type="button" class="scope-tab active" data-mode="PIEZO">PIEZO</button>
+              <button type="button" class="scope-tab" data-mode="PWM">PWM</button>
+              <button type="button" class="scope-tab" data-mode="I2C">I2C CLK</button>
+              <button type="button" class="scope-tab" data-mode="SINE">SINE</button>
+            </div>
+          </div>
+          <div class="scope-canvas-wrap">
+            <canvas id="osc-canvas"></canvas>
+          </div>
+          <div class="scope-metrics">
+            <div id="oscFreq">FREQ: 4.2 Hz</div>
+            <div id="oscVpp">Vpp: 3.4 V (IMPULSE)</div>
+            <div>SWEEP: 60 FPS LIVE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         01 // PROFILE
+         ================================================================= -->
+    <section id="profile" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">01_PROFILE</h2>
+          <span class="section-meta">ENROLL: 266170311145</span>
+        </div>
+        <div class="etch-divider"><span class="etch-line"></span><span class="etch-pad"></span></div>
+
+        <div class="pcb-panel profile-card">
+          <p class="profile-text">
+            First-semester Diploma student in Electronics &amp; Communication (E.C.) Engineering at
+            Government Polytechnic, Ahmedabad (Gujarat Polytechnic · GTU), based in Gandhinagar,
+            Gujarat (commuting ~21 km to Ahmedabad). Hands-on builder exploring piezoelectric
+            electricity generation, Arduino Nano servo robotics, sensor interfacing, digital logic
+            gates, and minimalist technical line-art motion design. Targeting a Diploma-to-Degree
+            (D to D) transition into Robotics Engineering after completing the 3-year E.C. Diploma.
+          </p>
+          <div class="profile-kv">
+            <div>&gt; NAME: <span>Rudra Khunt</span></div>
+            <div>&gt; PROGRAM: <span>Diploma in E.C. (Sem 1)</span></div>
+            <div>&gt; UNIVERSITY: <span>GTU · GP Ahmedabad</span></div>
+            <div>&gt; ENROLLMENT: <span>266170311145</span></div>
+            <div>&gt; GOAL: <span>D-to-D Robotics Eng.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 // PROJECTS (PCB DAUGHTERBOARD MODULES)
+         ================================================================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">02_PROJECTS</h2>
+          <span class="section-meta">Click any module for live schematic drawer</span>
+        </div>
+        <div class="etch-divider"><span class="etch-line"></span><span class="etch-pad"></span></div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <div id="filterSlider" class="filter-slider" aria-hidden="true"></div>
+          <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+          <button type="button" class="filter-btn" data-filter="HARDWARE">HARDWARE</button>
+          <button type="button" class="filter-btn" data-filter="ROBOTICS">ROBOTICS</button>
+          <button type="button" class="filter-btn" data-filter="EMBEDDED">EMBEDDED</button>
+          <button type="button" class="filter-btn" data-filter="SOFTWARE">SOFTWARE</button>
+          <button type="button" class="filter-btn" data-filter="MEDIA">MEDIA</button>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 // SKILLS (DIP-SWITCH & SEGMENTED LED BARS)
+         ================================================================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">03_SKILLS</h2>
+          <span class="section-meta">PCB DIP-Switch / LED Diagnostic Bars</span>
+        </div>
+        <div class="etch-divider"><span class="etch-line"></span><span class="etch-pad"></span></div>
+
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 // TIMELINE (PULSING VIA BUS)
+         ================================================================= -->
+    <section id="timeline" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">04_TIMELINE</h2>
+          <span class="section-meta">Education, Events &amp; Milestones</span>
+        </div>
+        <div class="etch-divider"><span class="etch-line"></span><span class="etch-pad"></span></div>
+
+        <div class="timeline-bus">
+          <article class="pcb-panel tl-item">
+            <span class="tl-via pulse" aria-hidden="true"></span>
+            <div class="tl-date">TARGET (POST-DIPLOMA)</div>
+            <h3 class="tl-title">Diploma-to-Degree (D to D) → Robotics Engineering</h3>
+            <p class="tl-desc">Planned academic progression into a degree program in Robotics Engineering after completing the 3-year E.C. Diploma.</p>
+          </article>
+
+          <article class="pcb-panel tl-item">
+            <span class="tl-via" aria-hidden="true"></span>
+            <div class="tl-date">DECEMBER 2026</div>
+            <h3 class="tl-title">E-Cell IIT Bombay — E-Summit 2026 Pass Holder</h3>
+            <p class="tl-desc">Registered pass holder for E-Summit 2026 hosted by E-Cell IIT Bombay.</p>
+          </article>
+
+          <article class="pcb-panel tl-item">
+            <span class="tl-via" aria-hidden="true"></span>
+            <div class="tl-date">DECEMBER 2026</div>
+            <h3 class="tl-title">GTU Semester 1 E.C. Engineering Termwork</h3>
+            <p class="tl-desc">Completed Semester 1 E.C. termwork including formatted Sports &amp; Yoga assignment with custom diagrams.</p>
+          </article>
+
+          <article class="pcb-panel tl-item">
+            <span class="tl-via" aria-hidden="true"></span>
+            <div class="tl-date">2026 – PRESENT</div>
+            <h3 class="tl-title">Diploma in Electronics &amp; Communication (E.C.) Engineering — Semester 1</h3>
+            <p class="tl-desc">Government Polytechnic, Ahmedabad (Gujarat Polytechnic) · Gujarat Technological University (GTU). Enrollment No.: 266170311145.</p>
+          </article>
+
+          <article class="pcb-panel tl-item">
+            <span class="tl-via" aria-hidden="true"></span>
+            <div class="tl-date">2026</div>
+            <h3 class="tl-title">Class 10 (SSC) Board Examinations</h3>
+            <p class="tl-desc">Completed secondary school foundation prior to E.C. Diploma admission.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         05 // CONTACT CONSOLE
+         ================================================================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">05_CONTACT</h2>
+          <span class="section-meta">Direct Signal Dispatch</span>
+        </div>
+        <div class="etch-divider"><span class="etch-line"></span><span class="etch-pad"></span></div>
+
+        <div class="contact-grid">
+          <div class="pcb-panel contact-card">
+            <div class="c-row">
+              <div>
+                <span class="c-k">Email</span>
+                <a href="mailto:rudrakhunt23@gmail.com" class="c-v">rudrakhunt23@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy="rudrakhunt23@gmail.com">Copy</button>
+            </div>
+            <div class="c-row">
+              <div>
+                <span class="c-k">Phone</span>
+                <a href="tel:+918000901026" class="c-v">+91 8000901026</a>
+              </div>
+              <button type="button" class="btn btn-sm" data-copy="+91 8000901026">Copy</button>
+            </div>
+            <div class="c-row">
+              <div>
+                <span class="c-k">Location</span>
+                <span class="c-v">Gandhinagar, Gujarat, India</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;">
+              <button type="button" class="btn btn-primary btn-sm" id="footerVcardBtn">Download vCard (.vcf)</button>
+              <button type="button" class="btn btn-sm" onclick="window.print()">Print A4 Resume</button>
+            </div>
+          </div>
+
+          <div class="pcb-panel contact-card print-hide">
+            <div class="mono" style="font-size: 0.66rem; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 12px;">
+              // SIGNAL DISPATCH FORM (MAILTO)
+            </div>
+            <form id="dispatchForm">
+              <input id="sigName" class="form-field" type="text" placeholder="YOUR NAME" required />
+              <input id="sigEmail" class="form-field" type="email" placeholder="YOUR EMAIL" required />
+              <textarea id="sigMsg" class="form-field" rows="3" placeholder="MESSAGE / COLLABORATION NOTE..." required></textarea>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send via Mail Client →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>RUDRA KHUNT · GANDHINAGAR, IN</span>
+      <span id="istClock">IST --:--:--</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       ANIMATED SCHEMATIC MODAL DRAWER
+       =================================================================== -->
+  <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div id="modalMeta" class="mono" style="font-size: 0.66rem; color: var(--ink-muted); letter-spacing: 0.1em; margin-bottom: 4px;"></div>
+          <h3 id="modalTitle" style="font-size: 1.32rem; margin: 0;"></h3>
+        </div>
+        <button id="modalCloseBtn" type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-svg-box">
+        <div class="mono" style="font-size: 0.6rem; color: var(--ink-muted); letter-spacing: 0.1em; margin-bottom: 8px;">
+          ANIMATED SIGNAL-FLOW SCHEMATIC // INLINE SVG
+        </div>
+        <div id="modalSvgSlot"></div>
+      </div>
+
+      <p id="modalSummary" style="font-size: 0.92rem; line-height: 1.62; margin: 0 0 12px;"></p>
+      <p id="modalNotes" style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.55; margin: 0 0 14px;"></p>
+      <div id="modalTags" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------
+         0. STATE & RESPECT prefers-reduced-motion
+         ----------------------------------------------------------------- */
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let fxLive = !prefersReduced;
+      let isDark = true;
+
+      const fxToggle = document.getElementById('fxToggle');
+      const fxLabel = document.getElementById('fxLabel');
+      const themeToggle = document.getElementById('themeToggle');
+
+      function applyFxState() {
+        document.body.classList.toggle('fx-live', fxLive);
+        document.body.classList.toggle('fx-paused', !fxLive);
+        fxLabel.textContent = fxLive ? 'FX: LIVE' : 'FX: PAUSED';
+      }
+      applyFxState();
+
+      fxToggle.addEventListener('click', () => {
+        fxLive = !fxLive;
+        applyFxState();
+      });
+
+      themeToggle.addEventListener('click', () => {
+        isDark = !isDark;
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      });
+
+      /* -----------------------------------------------------------------
+         1. FULL-VIEWPORT 45° MANHATTAN AUTOROUTER PCB CANVAS
+         ----------------------------------------------------------------- */
+      const pcbCanvas = document.getElementById('pcb-bg');
+      const pctx = pcbCanvas.getContext('2d');
+      const coordsEl = document.getElementById('pcbCoords');
+
+      let cw = 0, ch = 0, dpr = 1;
+      let traces = [], vias = [], chips = [], pulses = [], ripples = [];
+      let routeProgress = 0;
+      const pointer = { x: -999, y: -999, active: false };
+
+      const CHIP_LABELS = [
+        'U1 ATMEGA328P',
+        'U2 PIEZO-RECT',
+        'J1 I2C-BUS',
+        'XTAL 16MHz',
+        'R1-R8',
+        'C1-C4',
+        'TP1-TP4'
+      ];
+
+      function buildBoard() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        pcbCanvas.width = cw * dpr;
+        pcbCanvas.height = ch * dpr;
+        pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        traces = [];
+        vias = [];
+        chips = [];
+        pulses = [];
+        routeProgress = 0;
+
+        // Place IC footprints
+        const chipCount = Math.max(4, Math.min(7, Math.floor((cw * ch) / 190000)));
+        for (let i = 0; i < chipCount; i++) {
+          const w = 68 + Math.random() * 34;
+          const h = 44 + Math.random() * 24;
+          const x = 40 + Math.random() * Math.max(60, cw - w - 80);
+          const y = 70 + Math.random() * Math.max(60, ch - h - 120);
+          chips.push({ x, y, w, h, label: CHIP_LABELS[i % CHIP_LABELS.length] });
+        }
+
+        // Manhattan 45°-chamfered traces starting from chips
+        const traceCount = Math.max(14, Math.min(34, Math.floor(cw / 42)));
+        for (let i = 0; i < traceCount; i++) {
+          const chip = chips[i % chips.length];
+          let x = chip.x + (Math.random() > 0.5 ? chip.w : 0);
+          let y = chip.y + 8 + Math.random() * (chip.h - 16);
+          const isBottom = i % 3 === 0;
+          const pts = [{ x, y }];
+          const segs = 4 + Math.floor(Math.random() * 4);
+
+          for (let s = 0; s < segs; s++) {
+            const len = 45 + Math.random() * 115;
+            const diag = 22 + Math.random() * 28;
+            const dir = Math.floor(Math.random() * 4);
+            if (dir === 0) x += len;
+            else if (dir === 1) x -= len;
+            else if (dir === 2) y += len;
+            else y -= len;
+            pts.push({ x, y });
+            // 45° chamfer bend
+            if (Math.random() > 0.4) {
+              x += (Math.random() > 0.5 ? 1 : -1) * diag;
+              y += (Math.random() > 0.5 ? 1 : -1) * diag;
+              pts.push({ x, y });
+            }
+            if (Math.random() > 0.55) {
+              vias.push({ x, y, flash: 0 });
+            }
+          }
+          // Keep end pad
+          vias.push({ x, y, flash: 0 });
+          traces.push({ pts, isBottom, totalLen: calcLength(pts) });
+          pulses.push({
+            traceIdx: i,
+            t: Math.random(),
+            speed: 0.08 + Math.random() * 0.16,
+            dir: Math.random() > 0.3 ? 1 : -1
+          });
+        }
+      }
+
+      function calcLength(pts) {
+        let len = 0;
+        for (let i = 1; i < pts.length; i++) {
+          len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+        }
+        return len || 1;
+      }
+
+      function pointAt(pts, t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        const segs = pts.length - 1;
+        const sc = clamped * segs;
+        const idx = Math.min(segs - 1, Math.floor(sc));
+        const lt = sc - idx;
+        return {
+          x: pts[idx].x + (pts[idx + 1].x - pts[idx].x) * lt,
+          y: pts[idx].y + (pts[idx + 1].y - pts[idx].y) * lt
+        };
+      }
+
+      let lastT = performance.now();
+      function renderPcb(now) {
+        const dt = Math.min((now - lastT) / 1000, 0.05);
+        lastT = now;
+
+        if (fxLive && routeProgress < 1) {
+          routeProgress = Math.min(1, routeProgress + dt * 0.85);
+        } else if (!fxLive && routeProgress < 1) {
+          routeProgress = 1;
+        }
+
+        const fcuCol = isDark ? 'rgba(255,255,255,0.20)' : 'rgba(10,10,10,0.18)';
+        const bcuCol = isDark ? 'rgba(255,255,255,0.11)' : 'rgba(10,10,10,0.10)';
+        const inkCol = isDark ? '#f5f5f5' : '#0a0a0a';
+        const hatchCol = isDark ? 'rgba(255,255,255,0.035)' : 'rgba(10,10,10,0.035)';
+
+        pctx.clearRect(0, 0, cw, ch);
+
+        // Ground-plane diagonal hatch corners
+        pctx.strokeStyle = hatchCol;
+        pctx.lineWidth = 1;
+        for (let i = -ch; i < cw; i += 28) {
+          pctx.beginPath();
+          pctx.moveTo(i, 0);
+          pctx.lineTo(i + 110, 110);
+          pctx.stroke();
+        }
+
+        // Traces (with autorouter draw progress)
+        traces.forEach((tr) => {
+          const pts = tr.pts;
+          const drawCount = Math.max(1, Math.floor(routeProgress * (pts.length - 1)));
+          pctx.beginPath();
+          pctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i <= drawCount; i++) pctx.lineTo(pts[i].x, pts[i].y);
+          pctx.strokeStyle = tr.isBottom ? bcuCol : fcuCol;
+          pctx.lineWidth = tr.isBottom ? 1 : 1.3;
+          pctx.setLineDash(tr.isBottom ? [5, 5] : []);
+          pctx.stroke();
+          pctx.setLineDash([]);
+        });
+
+        // IC Chip Footprints
+        pctx.font = '9px "JetBrains Mono", monospace';
+        chips.forEach((c) => {
+          pctx.strokeStyle = isDark ? 'rgba(255,255,255,0.22)' : 'rgba(10,10,10,0.2)';
+          pctx.lineWidth = 1;
+          pctx.strokeRect(c.x, c.y, c.w, c.h);
+          // Pin-1 marker dot
+          pctx.beginPath();
+          pctx.arc(c.x + 8, c.y + 8, 2, 0, Math.PI * 2);
+          pctx.fillStyle = inkCol;
+          pctx.globalAlpha = 0.4;
+          pctx.fill();
+          pctx.globalAlpha = 1;
+          // Label
+          pctx.fillStyle = isDark ? 'rgba(255,255,255,0.26)' : 'rgba(10,10,10,0.24)';
+          pctx.fillText(c.label, c.x + 14, c.y + c.h / 2 + 3);
+        });
+
+        // Vias (double concentric rings) + proximity probe
+        vias.forEach((v) => {
+          const d = Math.hypot(v.x - pointer.x, v.y - pointer.y);
+          const near = pointer.active && d < 120;
+          pctx.beginPath();
+          pctx.arc(v.x, v.y, near ? 5 : 3.5, 0, Math.PI * 2);
+          pctx.strokeStyle = near ? inkCol : fcuCol;
+          pctx.lineWidth = near ? 1.4 : 1;
+          pctx.stroke();
+          pctx.beginPath();
+          pctx.arc(v.x, v.y, 1.3, 0, Math.PI * 2);
+          pctx.fillStyle = near ? inkCol : fcuCol;
+          pctx.fill();
+        });
+
+        // Racing data-packet pulses with comet tail
+        if (routeProgress > 0.35) {
+          pulses.forEach((pk) => {
+            if (fxLive) {
+              pk.t += pk.speed * dt * pk.dir;
+              if (pk.t > 1) pk.t = 0;
+              if (pk.t < 0) pk.t = 1;
+            }
+            const tr = traces[pk.traceIdx];
+            const head = pointAt(tr.pts, pk.t);
+            const tail = pointAt(tr.pts, pk.t - 0.08 * pk.dir);
+
+            const grad = pctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+            grad.addColorStop(0, 'rgba(255,255,255,0)');
+            grad.addColorStop(1, inkCol);
+            pctx.beginPath();
+            pctx.moveTo(tail.x, tail.y);
+            pctx.lineTo(head.x, head.y);
+            pctx.strokeStyle = isDark ? grad : inkCol;
+            pctx.lineWidth = 2;
+            pctx.stroke();
+
+            pctx.beginPath();
+            pctx.arc(head.x, head.y, 2.4, 0, Math.PI * 2);
+            pctx.fillStyle = inkCol;
+            pctx.fill();
+          });
+        }
+
+        // Click shockwave ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          if (fxLive) {
+            r.radius += 190 * dt;
+            r.alpha -= 0.95 * dt;
+          }
+          if (r.alpha <= 0) { ripples.splice(i, 1); continue; }
+          pctx.beginPath();
+          pctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          pctx.strokeStyle = isDark
+            ? `rgba(255,255,255,${r.alpha * 0.55})`
+            : `rgba(10,10,10,${r.alpha * 0.45})`;
+          pctx.lineWidth = 1.4;
+          pctx.stroke();
+        }
+
+        requestAnimationFrame(renderPcb);
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(buildBoard, 150);
+      });
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        coordsEl.textContent = `X: ${(e.clientX * 0.264).toFixed(1).padStart(5, '0')} mm   Y: ${(e.clientY * 0.264).toFixed(1).padStart(5, '0')} mm`;
+      });
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a, input, textarea, .modal-panel')) return;
+        ripples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 1 });
+      });
+
+      document.getElementById('rerouteBtn').addEventListener('click', () => {
+        buildBoard();
+        showToast('[AUTOROUTER] Re-routing 45° copper traces...');
+      });
+      document.getElementById('mobileRerouteBtn').addEventListener('click', () => {
+        buildBoard();
+        mobileDrawer.classList.remove('open');
+        showToast('[AUTOROUTER] Re-routing traces...');
+      });
+
+      buildBoard();
+      requestAnimationFrame(renderPcb);
+
+      /* -----------------------------------------------------------------
+         2. HERO NAME BRIEF DECODE + INTERACTIVE PCB LAYERS & PIN BUS
+         ----------------------------------------------------------------- */
+      const heroName = document.getElementById('heroName');
+      const GLYPHS = '01X#/*+-';
+      if (fxLive) {
+        const finalText = heroName.dataset.text;
+        const start = performance.now();
+        function decode(now) {
+          const p = Math.min((now - start) / 700, 1);
+          const locked = Math.floor(p * finalText.length);
+          let out = '';
+          for (let i = 0; i < finalText.length; i++) {
+            out += (finalText[i] === ' ' || i < locked)
+              ? finalText[i]
+              : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }
+          heroName.textContent = out;
+          if (p < 1) requestAnimationFrame(decode);
+        }
+        requestAnimationFrame(decode);
+      }
+
+      const heroPcbSvg = document.getElementById('heroPcbSvg');
+      document.querySelectorAll('.layer-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.layer-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          heroPcbSvg.classList.remove('layer-fcu', 'layer-bcu', 'layer-silk');
+          if (tab.dataset.layer !== 'all') heroPcbSvg.classList.add(`layer-${tab.dataset.layer}`);
+        });
+      });
+
+      const PIN_MESSAGES = {
+        ALL: 'BUS ACTIVE: ALL RAILS [ATMEGA328P-AU // CLICK A PIN GROUP]',
+        PWM: 'PIN D9-D12 → SERVO_PWM [50Hz // 4-CH WALKING BOT]',
+        I2C: 'SDA/SCL (A4/A5) → I2C OLED [0x3C TELEMETRY]',
+        ADC: 'PIN A0 → PIEZO_ADC [FOOTSTEP GENERATOR]',
+        US_PING: 'D2/D3 → HC-SR04 [TRIG/ECHO PING]',
+        PWR: 'VCC 5V / GND → REGULATED SUPPLY RAIL'
+      };
+      const pinReadout = document.getElementById('pinReadout');
+      const pinBtns = document.querySelectorAll('.pin-btn');
+      const busGroups = heroPcbSvg.querySelectorAll('.bus-group');
+
+      pinBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pinBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const bus = btn.dataset.bus;
+          pinReadout.textContent = `> ${PIN_MESSAGES[bus]}`;
+          busGroups.forEach((g) => {
+            if (bus === 'ALL') {
+              g.classList.remove('dimmed', 'lit');
+            } else {
+              const match = g.dataset.bus === bus;
+              g.classList.toggle('lit', match);
+              g.classList.toggle('dimmed', !match);
+            }
+          });
+        });
+      });
+
+      /* -----------------------------------------------------------------
+         3. LIVE DUAL-CHANNEL OSCILLOSCOPE STRIP
+         ----------------------------------------------------------------- */
+      const oscCanvas = document.getElementById('osc-canvas');
+      const octx = oscCanvas.getContext('2d');
+      const oscFreq = document.getElementById('oscFreq');
+      const oscVpp = document.getElementById('oscVpp');
+      let oscMode = 'PIEZO';
+      let oscPhase = 0;
+
+      const OSC_INFO = {
+        PIEZO: { f: 'FREQ: 4.2 Hz', v: 'Vpp: 3.4 V (IMPULSE)' },
+        PWM: { f: 'FREQ: 50.0 Hz', v: 'Vpp: 5.0 V (DUTY 7.5%)' },
+        I2C: { f: 'CLK: 100 kHz', v: 'Vpp: 5.0 V (SDA/SCL)' },
+        SINE: { f: 'FREQ: 60.0 Hz', v: 'Vpp: 5.0 V (AC WAVE)' }
+      };
+
+      document.querySelectorAll('.scope-tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.scope-tab').forEach((x) => x.classList.remove('active'));
+          t.classList.add('active');
+          oscMode = t.dataset.mode;
+          oscFreq.textContent = OSC_INFO[oscMode].f;
+          oscVpp.textContent = OSC_INFO[oscMode].v;
+        });
+      });
+
+      function resizeOsc() {
+        const r = oscCanvas.parentElement.getBoundingClientRect();
+        const s = Math.min(window.devicePixelRatio || 1, 2);
+        oscCanvas.width = r.width * s;
+        oscCanvas.height = r.height * s;
+        octx.setTransform(s, 0, 0, s, 0, 0);
+      }
+      window.addEventListener('resize', resizeOsc);
+      resizeOsc();
+
+      function waveY(xNorm, p) {
+        if (oscMode === 'SINE') return Math.sin(xNorm * Math.PI * 6 + p) * 0.65;
+        if (oscMode === 'PWM') return ((xNorm * 5 + p * 0.4) % 1) < 0.25 ? 0.6 : -0.6;
+        if (oscMode === 'I2C') {
+          const b = [0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0];
+          const i = Math.floor((xNorm * 12 + p * 1.4)) % b.length;
+          return b[(i + b.length) % b.length] ? 0.55 : -0.55;
+        }
+        const m = (xNorm * 3.2 + p * 0.22) % 1;
+        return Math.exp(-Math.pow((m - 0.14) * 14, 2)) * Math.sin((m - 0.14) * 32) * 0.85;
+      }
+
+      let lastO = performance.now();
+      function renderOsc(now) {
+        const dt = Math.min((now - lastO) / 1000, 0.05);
+        lastO = now;
+        if (fxLive) oscPhase += dt * 3;
+        const s = Math.min(window.devicePixelRatio || 1, 2);
+        const w = oscCanvas.width / s;
+        const h = oscCanvas.height / s;
+        octx.clearRect(0, 0, w, h);
+
+        octx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(10,10,10,0.08)';
+        octx.beginPath(); octx.moveTo(0, h / 2); octx.lineTo(w, h / 2); octx.stroke();
+
+        const ink = isDark ? '#f5f5f5' : '#0a0a0a';
+        octx.strokeStyle = ink;
+        octx.lineWidth = 1.5;
+        octx.beginPath();
+        for (let x = 0; x < w; x += 2) {
+          const y = h / 2 - waveY(x / w, oscPhase) * (h * 0.38);
+          if (x === 0) octx.moveTo(x, y); else octx.lineTo(x, y);
+        }
+        octx.stroke();
+
+        const bx = ((oscPhase * 0.25) % 1) * w;
+        const by = h / 2 - waveY(bx / w, oscPhase) * (h * 0.38);
+        octx.fillStyle = ink;
+        octx.beginPath(); octx.arc(bx, by, 2.8, 0, Math.PI * 2); octx.fill();
+
+        requestAnimationFrame(renderOsc);
+      }
+      requestAnimationFrame(renderOsc);
+
+      /* -----------------------------------------------------------------
+         4. PROJECTS (MOD-01 to MOD-05) + MINI-SCHEMATICS & MODAL
+         ----------------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          id: 'MOD-01',
+          category: 'HARDWARE',
+          date: 'Sept 2026',
+          title: 'Footstep Electricity Generator',
+          tags: ['Piezoelectric Sensors', 'Rectification & Conditioning Circuit', 'Embedded Prototyping'],
+          summary: 'Piezoelectric sensor array prototype exploring pressure-to-electricity energy generation from footsteps.',
+          notes: 'Converts mechanical footstep impulses via piezoelectric sensors through a bridge rectification and conditioning stage into a charge storage element with status LED indicator.',
+          miniSvg: `
+            <svg viewBox="0 0 260 44" aria-hidden="true">
+              <rect x="6" y="14" width="38" height="16" stroke-width="1.2" />
+              <text x="25" y="25" text-anchor="middle">PIEZO</text>
+              <line class="anim-dash" x1="44" y1="22" x2="78" y2="22" stroke-width="1.4" />
+              <polygon points="94,10 110,22 94,34 78,22" stroke-width="1.2" />
+              <line class="anim-dash" x1="110" y1="22" x2="146" y2="22" stroke-width="1.4" />
+              <rect x="146" y="10" width="32" height="24" stroke-width="1.2" />
+              <rect class="anim-charge" x="150" y="14" width="24" height="16" fill="currentColor" opacity="0.35" stroke="none" />
+              <line class="anim-dash-slow" x1="178" y1="22" x2="214" y2="22" stroke-width="1.4" />
+              <circle cx="230" cy="22" r="9" stroke-width="1.2" />
+              <text x="230" y="25" text-anchor="middle">LED</text>
+            </svg>`,
+          modalSvg: `
+            <svg viewBox="0 0 640 130">
+              <rect x="20" y="34" width="110" height="62" stroke-width="1.5" />
+              <text x="75" y="62" font-size="9.5" text-anchor="middle">PIEZO ARRAY</text>
+              <text x="75" y="76" font-size="7.5" text-anchor="middle">FOOTSTEP FORCE</text>
+              <line class="anim-dash" x1="130" y1="65" x2="195" y2="65" stroke-width="1.8" />
+              <polygon points="240,28 285,65 240,102 195,65" stroke-width="1.5" />
+              <text x="240" y="68" font-size="8.5" text-anchor="middle">BRIDGE</text>
+              <line class="anim-dash" x1="285" y1="65" x2="355" y2="65" stroke-width="1.8" />
+              <rect x="355" y="32" width="90" height="66" stroke-width="1.5" />
+              <rect class="anim-charge" x="364" y="42" width="72" height="46" fill="currentColor" opacity="0.28" stroke="none" />
+              <text x="400" y="114" font-size="7.5" text-anchor="middle">STORAGE CAP</text>
+              <line class="anim-dash-slow" x1="445" y1="65" x2="505" y2="65" stroke-width="1.8" />
+              <rect x="505" y="34" width="110" height="62" stroke-width="1.5" />
+              <text x="560" y="68" font-size="9" text-anchor="middle">REGULATED DC</text>
+            </svg>`
+        },
+        {
+          id: 'MOD-02',
+          category: 'ROBOTICS',
+          date: 'June 2026',
+          title: '4-Servo Arduino Nano Walking Robot',
+          tags: ['Arduino Nano', 'Nano Shield', '4x 180° Servo Motors', 'HC-SR04', 'I2C OLED'],
+          summary: 'Four-servo bipedal/walking robotics prototype powered by Arduino Nano + Nano Shield, integrating HC-SR04 ultrasonic ranging and I2C OLED status telemetry.',
+          notes: 'Coordinates 4x 180° servo PWM channels for gait sequencing while polling HC-SR04 echo timing and updating status over the I2C OLED bus.',
+          miniSvg: `
+            <svg viewBox="0 0 260 44" aria-hidden="true">
+              <polyline class="anim-dash" points="6,30 18,30 18,14 28,14 28,30 46,30 46,14 58,14 58,30 78,30" stroke-width="1.3" />
+              <text x="115" y="25" text-anchor="middle">NANO + 4x PWM</text>
+              <rect x="78" y="10" width="74" height="24" stroke-width="1.2" />
+              <line class="anim-dash" x1="152" y1="22" x2="182" y2="22" stroke-width="1.3" />
+              <rect x="182" y="12" width="32" height="20" stroke-width="1.2" />
+              <text x="198" y="25" text-anchor="middle">SR04</text>
+              <path class="anim-sonar" d="M220 12 Q230 22 220 32" stroke-width="1.4" />
+              <path class="anim-sonar d2" d="M220 12 Q230 22 220 32" stroke-width="1.4" />
+            </svg>`,
+          modalSvg: `
+            <svg viewBox="0 0 640 130">
+              <rect x="24" y="30" width="170" height="70" stroke-width="1.5" />
+              <text x="109" y="60" font-size="10" text-anchor="middle">ARDUINO NANO</text>
+              <text x="109" y="76" font-size="8" text-anchor="middle">+ NANO SHIELD</text>
+              <line class="anim-dash" x1="194" y1="50" x2="290" y2="50" stroke-width="1.8" />
+              <line class="anim-dash-slow" x1="194" y1="80" x2="290" y2="80" stroke-width="1.8" />
+              <rect x="290" y="26" width="140" height="36" stroke-width="1.4" />
+              <text x="360" y="48" font-size="8.5" text-anchor="middle">4x 180° SERVOS</text>
+              <rect x="290" y="72" width="140" height="36" stroke-width="1.4" />
+              <text x="360" y="94" font-size="8.5" text-anchor="middle">HC-SR04 SONAR</text>
+              <line class="anim-dash" x1="430" y1="90" x2="495" y2="90" stroke-width="1.6" />
+              <rect x="495" y="40" width="120" height="58" stroke-width="1.5" />
+              <text x="555" y="73" font-size="8.5" text-anchor="middle">I2C OLED 0x3C</text>
+            </svg>`
+        },
+        {
+          id: 'MOD-03',
+          category: 'EMBEDDED',
+          date: '2026',
+          title: 'Arduino & Digital Logic Lab Prototypes',
+          tags: ['Arduino Uno', 'Nano', 'Digital Logic', 'C/C++'],
+          summary: 'Breadboard/shield circuits using Arduino Uno & Nano, sensor interfacing, I2C display modules, and combinational digital logic gates (AND/OR/NOT).',
+          notes: 'Hands-on Semester 1 prototyping bench combining digital logic gate verification with microcontroller sensor reads and serial telemetry.',
+          miniSvg: `
+            <svg viewBox="0 0 260 44" aria-hidden="true">
+              <text x="12" y="18">A</text><text x="12" y="32">B</text>
+              <circle class="anim-toggle" cx="28" cy="15" r="3" fill="currentColor" />
+              <circle class="anim-toggle d2" cx="28" cy="29" r="3" fill="currentColor" />
+              <line class="anim-dash" x1="34" y1="15" x2="72" y2="15" stroke-width="1.3" />
+              <line class="anim-dash" x1="34" y1="29" x2="72" y2="29" stroke-width="1.3" />
+              <path d="M72 8 L96 8 A14 14 0 0 1 96 36 L72 36 Z" stroke-width="1.3" />
+              <text x="90" y="25" text-anchor="middle">AND</text>
+              <line class="anim-dash-slow" x1="110" y1="22" x2="176" y2="22" stroke-width="1.4" />
+              <rect x="176" y="10" width="70" height="24" stroke-width="1.2" />
+              <text x="211" y="25" text-anchor="middle">I2C / OUT</text>
+            </svg>`,
+          modalSvg: `
+            <svg viewBox="0 0 640 130">
+              <rect x="26" y="28" width="130" height="74" stroke-width="1.5" />
+              <text x="91" y="60" font-size="9" text-anchor="middle">INPUTS A / B</text>
+              <text x="91" y="76" font-size="7.5" text-anchor="middle">SENSORS / LOGIC</text>
+              <line class="anim-dash" x1="156" y1="65" x2="235" y2="65" stroke-width="1.8" />
+              <rect x="235" y="28" width="160" height="74" stroke-width="1.5" />
+              <text x="315" y="60" font-size="9.5" text-anchor="middle">AND / OR / NOT</text>
+              <text x="315" y="76" font-size="7.5" text-anchor="middle">+ ARDUINO UNO</text>
+              <line class="anim-dash-slow" x1="395" y1="65" x2="470" y2="65" stroke-width="1.8" />
+              <rect x="470" y="28" width="144" height="74" stroke-width="1.5" />
+              <text x="542" y="68" font-size="9" text-anchor="middle">I2C OLED / LED</text>
+            </svg>`
+        },
+        {
+          id: 'MOD-04',
+          category: 'SOFTWARE',
+          date: '2026',
+          title: 'Multi-Language OCR Tool',
+          tags: ['Python', 'OCR Pipelines', 'Tool Concept / In Development'],
+          summary: 'Optical character recognition tool concept exploring multi-script text extraction workflows. Status: Tool Concept / In Development.',
+          notes: 'Early-stage software pipeline concept focused on preprocessing scanned text blocks and routing them through multi-language OCR parsing.',
+          miniSvg: `
+            <svg viewBox="0 0 260 44" aria-hidden="true">
+              <rect x="16" y="8" width="228" height="28" stroke-width="1.1" stroke-dasharray="3 3" />
+              <g fill="currentColor" opacity="0.3" stroke="none">
+                <rect x="28" y="14" width="24" height="5" /><rect x="60" y="14" width="38" height="5" />
+                <rect x="28" y="24" width="44" height="5" /><rect x="80" y="24" width="28" height="5" />
+                <rect x="122" y="14" width="32" height="5" /><rect x="162" y="14" width="54" height="5" />
+                <rect x="122" y="24" width="52" height="5" /><rect x="184" y="24" width="34" height="5" />
+              </g>
+              <line class="anim-scan" x1="20" y1="5" x2="20" y2="39" stroke-width="2" />
+            </svg>`,
+          modalSvg: `
+            <svg viewBox="0 0 640 130">
+              <rect x="24" y="30" width="140" height="70" stroke-width="1.5" />
+              <text x="94" y="68" font-size="9" text-anchor="middle">INPUT IMAGE</text>
+              <line class="anim-dash" x1="164" y1="65" x2="236" y2="65" stroke-width="1.8" />
+              <rect x="236" y="30" width="166" height="70" stroke-width="1.5" />
+              <text x="319" y="60" font-size="9" text-anchor="middle">OCR PIPELINE</text>
+              <text x="319" y="76" font-size="7.5" text-anchor="middle">CONCEPT / IN DEV</text>
+              <line class="anim-dash-slow" x1="402" y1="65" x2="474" y2="65" stroke-width="1.8" />
+              <rect x="474" y="30" width="140" height="70" stroke-width="1.5" />
+              <text x="544" y="68" font-size="9" text-anchor="middle">TEXT OUTPUT</text>
+            </svg>`
+        },
+        {
+          id: 'MOD-05',
+          category: 'MEDIA',
+          date: '2026',
+          title: 'Motion Graphics & Technical Visuals',
+          tags: ['Premiere Pro', 'After Effects', 'Vector Line Art'],
+          summary: 'Video editing and minimalist technical line-art motion graphics projects built in Adobe Premiere Pro & After Effects (.prproj, .mp4).',
+          notes: 'Clean monochrome pacing, keyframed vector curves, and structured timeline editing for technical previews and visual storytelling.',
+          miniSvg: `
+            <svg viewBox="0 0 260 44" aria-hidden="true">
+              <path d="M10 34 C70 34, 90 10, 140 16 C190 22, 200 32, 250 10" stroke-width="1.4" />
+              <line class="anim-playhead" x1="10" y1="4" x2="10" y2="40" stroke-width="1.8" />
+            </svg>`,
+          modalSvg: `
+            <svg viewBox="0 0 640 130">
+              <rect x="24" y="24" width="150" height="82" stroke-width="1.5" />
+              <text x="99" y="68" font-size="9" text-anchor="middle">.PRPROJ / ASSETS</text>
+              <line class="anim-dash" x1="174" y1="65" x2="240" y2="65" stroke-width="1.8" />
+              <rect x="240" y="24" width="160" height="82" stroke-width="1.5" />
+              <text x="320" y="60" font-size="9" text-anchor="middle">AFTER EFFECTS</text>
+              <text x="320" y="76" font-size="7.5" text-anchor="middle">KEYFRAME MOTION</text>
+              <line class="anim-dash-slow" x1="400" y1="65" x2="466" y2="65" stroke-width="1.8" />
+              <rect x="466" y="24" width="148" height="82" stroke-width="1.5" />
+              <text x="540" y="68" font-size="9" text-anchor="middle">EXPORT .MP4</text>
+            </svg>`
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projectsGrid');
+      projectsGrid.innerHTML = PROJECTS.map((p) => `
+        <button type="button" class="mod-card" data-category="${p.category}" data-id="${p.id}">
+          <span class="mod-screw tr" aria-hidden="true"></span>
+          <span class="mod-screw br" aria-hidden="true"></span>
+          <div>
+            <div class="mod-top">
+              <span>${p.id} // ${p.category}</span>
+              <span>${p.date}</span>
+            </div>
+            <h3 class="mod-title">${p.title}</h3>
+            <p class="mod-summary">${p.summary}</p>
+          </div>
+          <div class="mini-schem">${p.miniSvg}</div>
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;">
+              ${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <div class="mod-footer">
+              <span>Open Animated Schematic</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      // 3D Tilt hover & modal open
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      projectsGrid.querySelectorAll('.mod-card').forEach((card) => {
+        if (fine) {
+          card.addEventListener('pointermove', (e) => {
+            if (!fxLive) return;
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.transform = `rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 6}deg) translateY(-2px)`;
+          });
+          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        }
+        card.addEventListener('click', () => openModal(card.dataset.id));
+      });
+
+      // Sliding Filter Bar
+      const filterSlider = document.getElementById('filterSlider');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      function placeSlider(btn) {
+        filterSlider.style.width = `${btn.offsetWidth}px`;
+        filterSlider.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+      }
+      placeSlider(document.querySelector('.filter-btn.active'));
+      window.addEventListener('resize', () => {
+        const a = document.querySelector('.filter-btn.active');
+        if (a) placeSlider(a);
+      });
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          placeSlider(btn);
+          const f = btn.dataset.filter;
+          document.querySelectorAll('.mod-card').forEach((c) => {
+            c.classList.toggle('is-hidden', f !== 'ALL' && c.dataset.category !== f);
+          });
+        });
+      });
+
+      // Modal Drawer
+      const modal = document.getElementById('projectModal');
+      function openModal(id) {
+        const p = PROJECTS.find((x) => x.id === id);
+        if (!p) return;
+        document.getElementById('modalMeta').textContent = `${p.id} // ${p.category} // ${p.date}`;
+        document.getElementById('modalTitle').textContent = p.title;
+        document.getElementById('modalSvgSlot').innerHTML = p.modalSvg;
+        document.getElementById('modalSummary').textContent = p.summary;
+        document.getElementById('modalNotes').textContent = p.notes;
+        document.getElementById('modalTags').innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      /* -----------------------------------------------------------------
+         5. SKILLS — PCB DIP-SWITCH / LED BARS
+         ----------------------------------------------------------------- */
+      const SKILL_GROUPS = [
+        {
+          title: 'EMBEDDED & HARDWARE',
+          items: [
+            ['Arduino Uno & Nano', 'HANDS-ON', 8],
+            ['Nano Shields', 'HANDS-ON', 8],
+            ['180° Servo Motors', 'HANDS-ON', 8],
+            ['HC-SR04 Ultrasonic Sensors', 'HANDS-ON', 8],
+            ['Piezoelectric Sensors', 'HANDS-ON', 8],
+            ['I2C OLED Displays', 'ACTIVE', 7],
+            ['Circuit Prototyping', 'ACTIVE', 7],
+            ['Digital Logic', 'ACTIVE', 7]
+          ]
+        },
+        {
+          title: 'CODE & ENGINEERING',
+          items: [
+            ['C / C++', 'ACTIVE', 7],
+            ['Python', 'FOUNDATION', 5],
+            ['Schematic Drafting', 'ACTIVE', 6],
+            ['PCB Layout Concepts', 'EXPLORING', 4]
+          ]
+        },
+        {
+          title: 'MEDIA & DESIGN',
+          items: [
+            ['Adobe Premiere Pro', 'ACTIVE', 7],
+            ['Adobe After Effects', 'ACTIVE', 7],
+            ['Minimalist Vector / Line Art', 'HANDS-ON', 8]
+          ]
+        }
+      ];
+
+      const skillsGrid = document.getElementById('skillsGrid');
+      skillsGrid.innerHTML = SKILL_GROUPS.map((g) => `
+        <div class="pcb-panel skill-rack">
+          <div class="rack-head">
+            <h3 class="rack-title">${g.title}</h3>
+            <span class="mono" style="font-size:0.6rem; color:var(--ink-muted);">[DIP-SW]</span>
+          </div>
+          ${g.items.map(([name, tier, n]) => `
+            <div class="skill-row">
+              <div class="skill-label-row">
+                <span class="skill-name">${name}</span>
+                <span class="skill-tier">${tier}</span>
+              </div>
+              <div class="led-bar-wrap">
+                <span class="solder-end" aria-hidden="true"></span>
+                <div class="led-bar" data-fill="${n}">
+                  ${Array.from({ length: 10 }, () => '<span class="led-seg"></span>').join('')}
+                </div>
+                <span class="solder-end" aria-hidden="true"></span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      function lightBars(el) {
+        el.querySelectorAll('.led-bar').forEach((bar) => {
+          const fill = Number(bar.dataset.fill || 0);
+          bar.querySelectorAll('.led-seg').forEach((seg, i) => {
+            if (i < fill) setTimeout(() => seg.classList.add('on'), i * 50);
+          });
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        const sio = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { lightBars(e.target); sio.unobserve(e.target); }
+          });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.skill-rack').forEach((r) => sio.observe(r));
+      } else {
+        document.querySelectorAll('.skill-rack').forEach(lightBars);
+      }
+
+      /* -----------------------------------------------------------------
+         6. SCROLL PROGRESS, SPINE VIAS, NAV ACTIVE & LIVE IST CLOCK
+         ----------------------------------------------------------------- */
+      const scrollProgress = document.getElementById('scrollProgress');
+      const spineFill = document.getElementById('spineFill');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const spineVias = document.querySelectorAll('.spine-via');
+      const istClock = document.getElementById('istClock');
+
+      function updateScroll() {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        scrollProgress.style.width = `${pct}%`;
+        spineFill.style.height = `${pct}%`;
+      }
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      const secs = ['profile', 'projects', 'skills', 'timeline', 'contact'].map((id) => document.getElementById(id));
+      const secIo = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const id = e.target.id;
+            navLinks.forEach((l) => l.classList.toggle('active', l.dataset.sec === id));
+            spineVias.forEach((v) => v.classList.toggle('active', v.dataset.via === id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      secs.forEach((s) => s && secIo.observe(s));
+
+      function tickClock() {
+        const t = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(new Date());
+        istClock.textContent = `GANDHINAGAR, IN · ${t} IST`;
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      /* -----------------------------------------------------------------
+         7. MOBILE DRAWER, COPY, VCARD & MAILTO DISPATCH
+         ----------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileDrawer.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => mobileDrawer.classList.remove('open'))
+      );
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function copyText(val) {
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(`[COPIED] ${val}`);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showToast(`[COPIED] ${val}`), fallback);
+        } else fallback();
+      }
+      document.querySelectorAll('[data-copy]').forEach((b) =>
+        b.addEventListener('click', () => copyText(b.dataset.copy))
+      );
+
+      function downloadVcard() {
+        const vcf = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Khunt;Rudra;;;',
+          'FN:Rudra Khunt',
+          'ORG:Government Polytechnic, Ahmedabad (GTU)',
+          'TITLE:Diploma in Electronics & Communication Engineering (Sem 1)',
+          'TEL;TYPE=CELL:+918000901026',
+          'EMAIL;TYPE=INTERNET:rudrakhunt23@gmail.com',
+          'ADR;TYPE=HOME:;;Gandhinagar;Gujarat;;India',
+          'END:VCARD'
+        ].join('\r\n');
+        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Rudra_Khunt.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('[DOWNLOADED] Rudra_Khunt.vcf');
+      }
+      document.getElementById('heroVcardBtn').addEventListener('click', downloadVcard);
+      document.getElementById('footerVcardBtn').addEventListener('click', downloadVcard);
+
+      document.getElementById('dispatchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sigName').value.trim();
+        const email = document.getElementById('sigEmail').value.trim();
+        const msg = document.getElementById('sigMsg').value.trim();
+        const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+        const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
+        window.location.href = `mailto:rudrakhunt23@gmail.com?subject=${subject}&body=${body}`;
+        showToast('[DISPATCHED] Opening Mail Client...');
+      });
+    })();
+  </script>
+</body>
+</html>
